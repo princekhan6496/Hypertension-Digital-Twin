@@ -1,0 +1,55 @@
+HEALTH DIGITAL TWIN — LOCAL SETUP
+
+Requirements: Python 3.11+ and Node.js 20+.
+
+1) Backend (PowerShell)
+   cd backend
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   Copy-Item .env.example .env
+   # Edit .env and replace SECRET_KEY with a long random value.
+   alembic upgrade head
+   python -m scripts.seed_demo_environment
+   uvicorn app.main:app --reload --port 8000
+
+2) Frontend (second PowerShell window)
+   cd frontend
+   npm install
+   Copy-Item .env.example .env.local
+   npm run dev
+
+3) Open http://localhost:3000
+   API documentation: http://localhost:8000/docs
+
+Create a doctor/admin account from backend/ in a third terminal after activating
+its virtual environment:
+   $env:BOOTSTRAP_EMAIL="doctor@example.com"
+   $env:BOOTSTRAP_PASSWORD="use-a-long-unique-password"
+   $env:BOOTSTRAP_ROLE="doctor"
+   $env:BOOTSTRAP_NAME="Demo Doctor"
+   python -m app.bootstrap_user
+
+Demo users and a synthetic 30-day patient history are already seeded in the included local SQLite database.
+To recreate the full demo environment from backend/ (software testing only):
+   python -m scripts.seed_demo_environment
+
+The included demo accounts (all password: DemoOnly@123456):
+   admin@healthtwin.demo
+   doctor@healthtwin.demo
+   patient@healthtwin.demo
+
+For a separate synthetic patient only, use the legacy generator below:
+   $env:DEMO_EMAIL="demo.patient@example.com"
+   $env:DEMO_PASSWORD="DemoOnly@123456"
+   python -m scripts.generate_demo_month
+
+Run backend checks:
+   cd backend
+   pytest -q
+   python -m compileall app
+
+The app is a local-first monitoring and clinician-collaboration prototype.
+It is not a medical device and has no clinically validated risk score or BP
+prediction model. Forecasts are exploratory; never change medication based on it.

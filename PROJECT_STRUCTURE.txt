@@ -1,0 +1,35 @@
+health-digital-twin/
+├── README.md
+├── PROJECT_STRUCTURE.txt
+├── .gitignore
+├── backend/
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── pytest.ini
+│   ├── alembic.ini
+│   ├── alembic/
+│   │   ├── env.py
+│   │   ├── script.py.mako
+│   │   └── versions/0001_initial_schema.py
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── bootstrap_user.py
+│   │   ├── seed.py
+│   │   ├── api/deps.py
+│   │   ├── core/{config,database,security}.py
+│   │   ├── models/{__init__,entities}.py
+│   │   └── services/{health,diet}.py
+│   └── tests/{test_health,test_api}.py
+└── frontend/
+    ├── .env.example
+    ├── .eslintrc.json
+    ├── package.json
+    ├── tsconfig.json
+    ├── next.config.mjs
+    ├── postcss.config.js
+    ├── tailwind.config.ts
+    ├── app/{layout,page,globals.css}
+    ├── app/login/page.tsx
+    ├── app/register/page.tsx
+    ├── components/Dashboard.tsx
+    └── lib/api.ts
